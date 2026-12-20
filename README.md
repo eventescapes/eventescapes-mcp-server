@@ -19,10 +19,10 @@ Works with Claude, ChatGPT, Claude Code, Cursor, Gemini and any MCP client.
 ## Endpoint
 
 ```
-https://mcp.eventescapes.com/sse
+https://mcp.eventescapes.com/mcp
 ```
 
-Transport: streamable HTTP. No key is needed for search.
+Transport: streamable HTTP. No key is needed for search. The older `/sse` address still answers the same way, but use `/mcp`: some clients read a URL ending in `/sse` as the retired SSE transport.
 Manifest: https://eventescapes.com/.well-known/mcp.json
 
 The same tools are available as a REST API (OpenAPI 3.1): https://eventescapes.com/openapi.json
@@ -83,7 +83,7 @@ Search and link tools are read only. Coverage (November 2026): 4,000+ sports and
 **Claude Code**
 
 ```bash
-claude mcp add --transport http event-escapes https://mcp.eventescapes.com/sse
+claude mcp add --transport http event-escapes https://mcp.eventescapes.com/mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -93,7 +93,7 @@ claude mcp add --transport http event-escapes https://mcp.eventescapes.com/sse
   "mcpServers": {
     "event-escapes": {
       "command": "npx",
-      "args": ["mcp-remote", "https://mcp.eventescapes.com/sse"]
+      "args": ["mcp-remote", "https://mcp.eventescapes.com/mcp"]
     }
   }
 }
